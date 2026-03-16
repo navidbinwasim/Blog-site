@@ -1,21 +1,19 @@
-import {blogs} from "@/data/blogs";
+import { blogs } from "@/data/blogs";
 
-export default function BlogPage({params}){
-    const blog = blogs.find((b)=> b.id == Number(params.id));
+export default async function BlogPage({ params }) {
+  // If params is a promise, unwrap it
+  const { id } = await params; 
 
-    if(!blog){
-        return <div>Blog not found</div>;
-    }
+  const blog = blogs.find((b) => b.id === Number(id));
 
-    return(
-        <div>
-            <h1 className ="text-3xl font-bold">
-                {blog.title}
-            </h1>
+  if (!blog) {
+    return <div>Blog not found</div>;
+  }
 
-            <p className="mt-4 text-grey-700">
-                {blog.content}
-            </p>
-        </div>
-    );
+  return (
+    <div>
+      <h1 className="text-3xl font-bold">{blog.title}</h1>
+      <p className="mt-4 text-gray-700">{blog.content}</p>
+    </div>
+  );
 }
